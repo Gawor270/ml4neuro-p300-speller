@@ -1,0 +1,23 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[env]
+_.python.venv = ".venv"
+
+[tasks.data]
+description = "Download BNCI 2014-008 (8 subjects, ~170 MB) into data/raw and verify checksums"
+dir = "{{config_root}}"
+run = """
+mkdir -p data/raw
+for s in 1 2 3 4 5 6 7 8; do
+  f="data/raw/A0$s.mat"
+  [ -f "$f" ] || curl -fsSL -o "$f" "https://lampx.tugraz.at/~bci/database/008-2014/A0$s.mat"
+done
+cd data/raw && shasum -a 256 -c SHA256SUMS
+"""
+
+[tasks.lab]
+description = "Open JupyterLab on the project notebooks"
+dir = "{{config_root}}"
+run = "uv run jupyter lab notebooks"

@@ -1,0 +1,20 @@
+[project]
+name = "p300-speller-als"
+version = "0.1.0"
+description = "ML4Neuro project 9: P300 speller for people with ALS (BNCI 2014-008)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jupyterlab",
+    "ipykernel",
+    "ipywidgets",
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "mne",
+    "scikit-learn",
+    "torch",
+]
+
+[tool.uv]
+package = false
